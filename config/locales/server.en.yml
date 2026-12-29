@@ -1,0 +1,6 @@
+en:
+  site_settings:
+    brevo_events_enabled: "Record what Brevo reports about the forum's emails"
+    brevo_events_token: "Secret in the webhook address that proves a report comes from Brevo. If you change it, update the address in Brevo too."
+    brevo_events_unsubscribe_turns_off_digests: "Turn off digests for a member who unsubscribes through Brevo or marks an email as spam"
+    brevo_events_keep_days: "Days to keep the events from Brevo"

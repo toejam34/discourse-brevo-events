@@ -1,0 +1,12 @@
+plugins:
+  brevo_events_enabled:
+    default: true
+  brevo_events_token:
+    default: ""
+    secret: true
+  brevo_events_unsubscribe_turns_off_digests:
+    default: true
+  brevo_events_keep_days:
+    default: 90
+    min: 7
+    max: 3650
