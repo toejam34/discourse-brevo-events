@@ -29,4 +29,17 @@ describe "Brevo figures" do
     expect(page).to have_css(".brevo-figures__problems", text: user.username)
     expect(page).to have_css(".brevo-figures__problems", text: "550 5.1.1 No such user")
   end
+
+  it "imports a log file from Brevo after showing what's in it" do
+    visit("/admin/plugins/discourse-brevo-events/figures")
+    attach_file("brevo-import-file", File.expand_path("../fixtures/brevo-logs.csv", __dir__))
+
+    expect(page).to have_css(".brevo-figures__found", text: "2 new events")
+    expect(DiscourseBrevoEvents::Event.count).to eq(1)
+
+    find(".brevo-figures__confirm").click
+
+    expect(page).to have_css(".brevo-figures__imported", text: "2 events imported.")
+    expect(DiscourseBrevoEvents::Event.count).to eq(3)
+  end
 end

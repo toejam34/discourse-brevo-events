@@ -22,9 +22,25 @@ module DiscourseBrevoEvents
       Event.transaction do
         next if !store
 
-        bounce if Event::BOUNCES.include?(@name)
+        bounce
         opt_out if Event::OPT_OUTS.include?(@name)
       end
+    end
+
+    # The email this event would mark as bounced, and what it would add to the
+    # member's bounce score. Nil when there's nothing left to do.
+    def pending_bounce
+      return if Event::BOUNCES.exclude?(@name) || @message_id.blank?
+
+      email_log =
+        EmailLog
+          .where(message_id: @message_id, bounced: false)
+          .where("LOWER(to_address) = ?", @email)
+          .first
+      return if email_log&.user&.email.blank?
+
+      score = @name == "soft_bounce" ? SiteSetting.soft_bounce_score : SiteSetting.hard_bounce_score
+      { email_log: email_log, score: score }
     end
 
     private
@@ -64,20 +80,11 @@ module DiscourseBrevoEvents
     # The same steps as Discourse takes for the mail services it knows, but one
     # email never counts twice, however often Brevo retries it.
     def bounce
-      return if @message_id.blank?
+      return if (pending = pending_bounce).nil?
 
-      email_log =
-        EmailLog
-          .where(message_id: @message_id, bounced: false)
-          .where("LOWER(to_address) = ?", @email)
-          .first
-      return if email_log.nil?
-
+      email_log = pending[:email_log]
       email_log.update_columns(bounced: true, bounce_error_code: error_code)
-      return if email_log.user&.email.blank?
-
-      score = @name == "soft_bounce" ? SiteSetting.soft_bounce_score : SiteSetting.hard_bounce_score
-      Email::Receiver.update_bounce_score(email_log.user.email, score)
+      Email::Receiver.update_bounce_score(email_log.user.email, pending[:score])
     end
 
     def error_code

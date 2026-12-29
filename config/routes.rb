@@ -5,5 +5,6 @@ Discourse::Application.routes.draw do
 
   scope "/admin/plugins/discourse-brevo-events", constraints: AdminConstraint.new do
     get "/figures" => "discourse_brevo_events/figures#show"
+    post "/import" => "discourse_brevo_events/imports#create"
   end
 end

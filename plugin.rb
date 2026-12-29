@@ -2,7 +2,7 @@
 
 # name: discourse-brevo-events
 # about: Records bounces, blocks and unsubscribes that Brevo reports for the forum's emails, and compares the figures
-# version: 0.1.1
+# version: 0.2.0
 # authors: TurboRenault
 # url: https://github.com/toejam34/discourse-brevo-events
 # required_version: 2027.1.0-latest

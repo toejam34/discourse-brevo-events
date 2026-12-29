@@ -10,4 +10,7 @@ en:
       hard_bounce: "Hard bounce, reported by Brevo"
       invalid_email: "Invalid address, reported by Brevo"
       blocked: "Blocked by Brevo"
-      no_reason: "Brevo gave no reason."
+      no_reason: "No reason recorded."
+    import:
+      invalid: "This isn't a log file from Brevo. Use the CSV file from Transactional > Logs."
+      too_big: "The file is too big. Choose a shorter period in Brevo."

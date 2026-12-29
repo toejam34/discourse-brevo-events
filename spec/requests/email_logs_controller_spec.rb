@@ -55,7 +55,7 @@ describe Admin::EmailLogsController do
     details
 
     expect(response.status).to eq(200)
-    expect(response.parsed_body["body"]).to eq("Brevo gave no reason.")
+    expect(response.parsed_body["body"]).to eq("No reason recorded.")
   end
 
   it "leaves other bounces to Discourse" do

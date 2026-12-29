@@ -1,0 +1,3 @@
+st_text,ts,sub,frm,email,tag,mid,link
+Delivered,01-07-2026 10:00:00,What's new,forum@example.com,member@example.com,,<a@example.com>,
+Soft bounce,02-07-2026 10:00:00,What's new,forum@example.com,member@example.com,,<b@example.com>,

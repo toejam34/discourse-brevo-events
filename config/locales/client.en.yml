@@ -28,6 +28,22 @@ en:
         problems: "Problems"
         problems_help: "Members Brevo has blocked get no forum emails at all, including login codes, until you unblock them in Brevo."
         no_problems: "No problems in this period."
+        import:
+          title: "Import older events"
+          help: "Brevo only reports new events. For older ones, open Transactional > Logs in Brevo, choose the dates, press Download CSV and choose that file here. You see what's in it before anything is saved."
+          file: "CSV file from Brevo"
+          found:
+            one: "%{count} new event, from %{from} to %{to}: %{list}."
+            other: "%{count} new events, from %{from} to %{to}: %{list}."
+          nothing: "There's nothing new in this file."
+          unreadable:
+            one: "%{count} line can't be read and will be left out."
+            other: "%{count} lines can't be read and will be left out."
+          over_limit: "These members would reach the bounce limit and stop getting most emails: %{members}."
+          confirm: "Import"
+          done:
+            one: "%{count} event imported."
+            other: "%{count} events imported."
         columns:
           date: "Day"
           forum_sent: "Forum sent"

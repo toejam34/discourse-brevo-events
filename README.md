@@ -12,7 +12,7 @@ Brevo keeps bounces, blocks and unsubscribes to itself. This plugin receives the
 - **Figures** in the admin area show what the forum sent each day next to what
   Brevo reported.
 
-Counting starts when the webhook is added. Brevo doesn't send older events.
+Counting starts when the webhook is added. For older events, see below.
 
 ## Install
 
@@ -35,6 +35,17 @@ Counting starts when the webhook is added. Brevo doesn't send older events.
 
 The address contains a secret. To change it, clear `brevo_events_token`, open
 Figures again and put the new address in Brevo.
+
+## Importing older events
+
+1. In Brevo, go to Transactional > Logs, choose the dates and press Download CSV.
+2. In Figures, under Import older events, choose that file. You see how many new
+   events it holds, and which members would reach the bounce limit.
+3. Press Import.
+
+Imported bounces and unsubscribes have the same effect as new ones. Events the
+forum already has are skipped, so the same file can be imported twice. The file
+doesn't hold the reasons for bounces. Times are read in your own time zone.
 
 ## Unblocking someone
 

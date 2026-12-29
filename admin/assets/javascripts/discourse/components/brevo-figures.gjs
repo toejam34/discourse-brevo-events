@@ -9,6 +9,7 @@ import DCopyButton from "discourse/ui-kit/d-copy-button";
 import DPageSubheader from "discourse/ui-kit/d-page-subheader";
 import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
 import { i18n } from "discourse-i18n";
+import BrevoImport from "./brevo-import.gjs";
 
 const COLUMNS = [
   "forum_sent",
@@ -202,6 +203,8 @@ export default class BrevoFigures extends Component {
       {{else}}
         <p>{{i18n "brevo_events.figures.no_problems"}}</p>
       {{/if}}
+
+      <BrevoImport @onImport={{fn this.load this.days}} />
     </section>
   </template>
 }
