@@ -17,9 +17,11 @@ module DiscourseBrevoEvents
     # Brevo can send the token as a header. Otherwise it is part of the address.
     def valid_token?
       expected = SiteSetting.brevo_events_token
-      given = request.authorization.to_s[/\ABearer (.+)\z/, 1] || params[:token]
-      expected.present? && given.is_a?(String) &&
-        ActiveSupport::SecurityUtils.secure_compare(given, expected)
+      return false if expected.blank?
+
+      header = request.authorization.to_s.delete_prefix("Bearer ")
+      given = header.presence || params[:token].to_s
+      ActiveSupport::SecurityUtils.secure_compare(given, expected)
     end
   end
 end
