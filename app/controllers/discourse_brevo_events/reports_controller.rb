@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 module DiscourseBrevoEvents
+  # Discourse's own webhooks controller has no requires_plugin, so the action checks the setting.
+  # rubocop:disable Discourse/Plugins/CallRequiresPlugin
   class ReportsController < ::WebhooksController
     def brevo
       return head :not_found if !SiteSetting.brevo_events_enabled
@@ -24,4 +26,5 @@ module DiscourseBrevoEvents
       ActiveSupport::SecurityUtils.secure_compare(given, expected)
     end
   end
+  # rubocop:enable Discourse/Plugins/CallRequiresPlugin
 end
