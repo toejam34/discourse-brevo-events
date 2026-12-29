@@ -5,6 +5,7 @@ Brevo keeps bounces, blocks and unsubscribes to itself. This plugin receives the
 
 - **Bounces and blocks** mark the email as bounced in the admin email log and
   raise the member's bounce score, as Discourse does for other mail services.
+  The details icon there shows the reason Brevo gave.
   A member who reaches `bounce_score_threshold` stops getting most emails.
 - **Unsubscribes and spam complaints** turn off the member's digests, and are
   recorded in the staff action log. Nothing else on the account changes.

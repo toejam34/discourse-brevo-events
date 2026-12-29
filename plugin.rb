@@ -2,7 +2,7 @@
 
 # name: discourse-brevo-events
 # about: Records bounces, blocks and unsubscribes that Brevo reports for the forum's emails, and compares the figures
-# version: 0.1.0
+# version: 0.1.1
 # authors: TurboRenault
 # url: https://github.com/toejam34/discourse-brevo-events
 # required_version: 2027.1.0-latest
@@ -21,6 +21,12 @@ end
 require_relative "lib/discourse_brevo_events/engine"
 
 after_initialize do
+  require_relative "lib/discourse_brevo_events/email_logs_controller_extension"
+
+  reloadable_patch do
+    ::Admin::EmailLogsController.prepend(DiscourseBrevoEvents::EmailLogsControllerExtension)
+  end
+
   on(:user_destroyed) { |user| DiscourseBrevoEvents::Event.where(user_id: user.id).delete_all }
 
   on(:merging_users) do |source_user, target_user|

@@ -4,3 +4,10 @@ en:
     brevo_events_token: "Secret in the webhook address that proves a report comes from Brevo. If you change it, update the address in Brevo too."
     brevo_events_unsubscribe_turns_off_digests: "Turn off digests for a member who unsubscribes through Brevo or marks an email as spam"
     brevo_events_keep_days: "Days to keep the events from Brevo"
+  brevo_events:
+    bounce:
+      soft_bounce: "Soft bounce, reported by Brevo"
+      hard_bounce: "Hard bounce, reported by Brevo"
+      invalid_email: "Invalid address, reported by Brevo"
+      blocked: "Blocked by Brevo"
+      no_reason: "Brevo gave no reason."
