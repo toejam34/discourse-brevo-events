@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-describe DiscourseBrevoEvents::WebhooksController do
+describe DiscourseBrevoEvents::ReportsController do
   fab!(:user) { Fabricate(:user, email: "member@example.com") }
 
   let(:message_id) { "0a1b2c3d-1111-2222-3333-444455556666@test.localhost" }

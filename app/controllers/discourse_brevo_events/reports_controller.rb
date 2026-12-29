@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module DiscourseBrevoEvents
-  class WebhooksController < ::WebhooksController
+  class ReportsController < ::WebhooksController
     def brevo
       return head :not_found if !SiteSetting.brevo_events_enabled
       return signature_failure if !valid_token?
